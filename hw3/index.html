@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>번아웃 토스트 · 과제 3</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+  <header class="masthead shell"><a href="../">← 포트폴리오</a><span>정보문화기술입문 · 2026년 2학기</span></header>
+  <main class="shell detail">
+    <div class="detail-header">
+      <p class="eyebrow">과제 3 · Button</p>
+      <h1>번아웃 토스트</h1>
+      <p class="summary">토스터 버튼을 두 번 누르면 식빵이 들어갔다가 번아웃 상태로 나온다.</p>
+      <div class="actions"><a class="button" href="report.md">Markdown 원문</a></div>
+    </div>
+    <article class="report" aria-label="과제 보고서">
+<h2 id="작품-구성">작품 구성</h2>
+<p>토스터의 버튼을 누르는 순서에 따라 식빵의 위치와 모습이 바뀌는
+작품이다. 버튼에 마우스를 올렸을 때 모습이 달라지고, 클릭할 때마다 다음
+장면으로 넘어간다.</p>
+<figure>
+<img src="../thumbnails/hw3.png"
+alt="과제 설명을 바탕으로 정리한 세 단계 동작" />
+<figcaption aria-hidden="true">과제 설명을 바탕으로 정리한 세 단계
+동작</figcaption>
+</figure>
+<h2 id="버튼과-상태-변화">버튼과 상태 변화</h2>
+<table>
+<thead>
+<tr class="header">
+<th>상태</th>
+<th>화면과 조작</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>state = 0</code></td>
+<td>식빵이 대기한다. 첫 클릭에서 식빵이 토스터 안으로 들어간다.</td>
+</tr>
+<tr class="even">
+<td><code>state = 1</code></td>
+<td>식빵이 토스터 안에 있다. 다음 클릭에서 토스트가 나온다.</td>
+</tr>
+<tr class="odd">
+<td><code>state = 2</code></td>
+<td>번아웃 상태의 토스트가 나온다. 키보드 입력으로 처음 상태로
+돌아간다.</td>
+</tr>
+</tbody>
+</table>
+<p><code>mouseX</code>와 <code>mouseY</code>가 버튼 영역 안에 있는지
+<code>&amp;&amp;</code>로 검사한다. 그 결과인
+<code>overButton</code>으로 마우스가 버튼 위에 있는지 구분한다.
+<code>mousePressed()</code>가 한 번 호출될 때마다 <code>state</code>가
+한 단계씩 바뀐다. 식빵과 얼굴의 세로 위치는 <code>breadY</code>,
+<code>faceY</code>로 다루고, <code>keyPressed()</code>로 초기화한다.</p>
+<blockquote>
+<p>당시 작성한 설명을 바탕으로 정리했다. 위 이미지는 버튼의 작동 순서를
+보여 주는 도식이다.</p>
+</blockquote>
+    </article>
+  </main>
+  <footer class="site-footer shell">박서영 · 정보문화기술입문</footer>
+</body>
+</html>

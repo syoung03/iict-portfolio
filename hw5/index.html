@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>월별 뮤지컬 티켓 예매수 · 과제 5</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+  <header class="masthead shell"><a href="../">← 포트폴리오</a><span>정보문화기술입문 · 2026년 2학기</span></header>
+  <main class="shell detail">
+    <div class="detail-header">
+      <p class="eyebrow">과제 5 · Data Visualization</p>
+      <h1>월별 뮤지컬 티켓 예매수</h1>
+      <p class="summary">2024년과 2025년의 월별 티켓 예매수를 막대와 지갑 캐릭터의 표정으로 보여 준다.</p>
+      <div class="actions"><a class="button primary" href="play/">작품 실행</a><a class="button" href="report.md">Markdown 원문</a></div>
+    </div>
+    <article class="report" aria-label="과제 보고서">
+<h2 id="제작-동기와-조작-방법">제작 동기와 조작 방법</h2>
+<p>어느 달에 뮤지컬 관람이 많아지는지 궁금해서 실제 예매수를 극장처럼
+꾸민 화면에 표시했다. 관객의 지갑을 캐릭터로 그려 예매수가 적은 달에는
+웃고, 많은 달에는 통장을 걱정하도록 했다.</p>
+<p>위쪽 버튼으로 2024년과 2025년을 바꾼다. 그래프에 마우스를 올려 월을
+고르면 해당 수치가 표시되고 조명과 지갑 표정이 움직인다.</p>
+<figure>
+<img src="images/august.png"
+alt="2024년 8월의 789,101매를 보여 주는 실행 화면" />
+<figcaption aria-hidden="true">2024년 8월의 789,101매를 보여 주는 실행
+화면</figcaption>
+</figure>
+<h2 id="데이터와-그래프의-기준">데이터와 그래프의 기준</h2>
+<p>자료는 예술경영지원센터 KOPIS의 「2025년 공연시장 티켓판매 현황 분석
+보고서」 표 23에서 가져왔다. 2026년 2월 2일에 추출된 자료를 사용했다.
+수치는 공연일이 속한 달의 티켓 예매수이고, 단위는 매다. 각 연도의
+가로축은 1~12월이며 세로축은 0~100만 매로 고정했다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>월</th>
+<th style="text-align: right;">2024년</th>
+<th style="text-align: right;">2025년</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1월</td>
+<td style="text-align: right;">731,327</td>
+<td style="text-align: right;">739,153</td>
+</tr>
+<tr class="even">
+<td>2월</td>
+<td style="text-align: right;">672,944</td>
+<td style="text-align: right;">695,414</td>
+</tr>
+<tr class="odd">
+<td>3월</td>
+<td style="text-align: right;">591,789</td>
+<td style="text-align: right;">631,647</td>
+</tr>
+<tr class="even">
+<td>4월</td>
+<td style="text-align: right;">544,483</td>
+<td style="text-align: right;">573,063</td>
+</tr>
+<tr class="odd">
+<td>5월</td>
+<td style="text-align: right;">659,105</td>
+<td style="text-align: right;">724,157</td>
+</tr>
+<tr class="even">
+<td>6월</td>
+<td style="text-align: right;">635,139</td>
+<td style="text-align: right;">646,203</td>
+</tr>
+<tr class="odd">
+<td>7월</td>
+<td style="text-align: right;">698,883</td>
+<td style="text-align: right;">806,082</td>
+</tr>
+<tr class="even">
+<td>8월</td>
+<td style="text-align: right;">789,101</td>
+<td style="text-align: right;">921,066</td>
+</tr>
+<tr class="odd">
+<td>9월</td>
+<td style="text-align: right;">533,031</td>
+<td style="text-align: right;">611,684</td>
+</tr>
+<tr class="even">
+<td>10월</td>
+<td style="text-align: right;">542,311</td>
+<td style="text-align: right;">591,201</td>
+</tr>
+<tr class="odd">
+<td>11월</td>
+<td style="text-align: right;">578,638</td>
+<td style="text-align: right;">683,238</td>
+</tr>
+<tr class="even">
+<td>12월</td>
+<td style="text-align: right;">863,202</td>
+<td style="text-align: right;">916,836</td>
+</tr>
+<tr class="odd">
+<td><strong>합계</strong></td>
+<td style="text-align: right;"><strong>7,839,953</strong></td>
+<td style="text-align: right;"><strong>8,539,744</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="데이터를-읽는-순서">데이터를 읽는 순서</h2>
+<p><code>preload()</code>에서
+<code>loadJSON('musicalData.json')</code>으로 데이터를 읽고,
+<code>setup()</code>에서 월별 객체 24개가 들어 있는
+<code>data.records</code>를 <code>rows</code>에 연결한다.
+<code>draw()</code>에서는 <code>find()</code>로 현재 연도와 월에
+해당하는 객체를 찾는다. <code>filter()</code>와 <code>map()</code>을
+이어 써서 해당 연도의 예매수 12개를 구하고 지갑의 반응을 정하는 데
+사용한다.</p>
+<pre class="js"><code>const current = rows.find(r =&gt; r.year === year &amp;&amp; r.month === month);
+const values = rows.filter(r =&gt; r.year === year).map(r =&gt; r.tickets);</code></pre>
+<h2 id="막대와-버튼의-좌표">막대와 버튼의 좌표</h2>
+<p>반복문의 <code>i + 1</code>을 월로 사용해 12개 막대를 그리고, 각
+예매수를 <code>map()</code>으로 0~220픽셀 높이에 대응시킨다. 캔버스에서
+y좌표는 아래로 갈수록 커지므로 바닥 y좌표 510에서 높이를 뺀 지점이
+막대의 위쪽이다. 2024년 8월 789,101매의 경우 애니메이션이 끝나면 막대
+높이는 약 173.6픽셀이다.</p>
+<p>그래프의 가로 영역 666픽셀을 12칸으로 나눠 한 달의 폭을 55.5픽셀로
+잡았다. 마우스가 그래프 위에 있으면
+<code>floor((mouseX - 178) / 55.5) + 1</code>로 월을 계산한다. 연도
+버튼만 <code>mousePressed()</code>로 처리한다. 연도를 바꾸면 월은
+유지하고 <code>progress</code>를 0으로 되돌려 막대가 다시 올라오게
+한다.</p>
+<h2 id="지갑과-조명의-움직임">지갑과 조명의 움직임</h2>
+<p>그해의 최솟값과 최댓값 사이에서 고른 달이 어디에 놓이는지 0~1로
+계산한다. 0.32 미만이면 지갑이 웃고, 0.68까지는 보통 표정을 짓고, 그보다
+높으면 걱정하는 표정을 짓는다. 이 값은 해당 연도에서의 상대적 예매량을
+표현한다.</p>
+<figure>
+<img src="images/april.png" alt="2024년 4월의 544,483매와 웃는 지갑" />
+<figcaption aria-hidden="true">2024년 4월의 544,483매와 웃는
+지갑</figcaption>
+</figure>
+<p><code>mood</code>는 목표값까지 남은 거리의 7%씩 이동하고,
+<code>spotX</code>는 선택한 막대의 중심까지 남은 거리의 12%씩 이동한다.
+달을 바꿔도 표정과 조명이 한 번에 바뀌지 않는다. 둥근 사각형과 선,
+타원으로 지갑을 그렸고 <code>push()</code>, <code>translate()</code>,
+<code>pop()</code>으로 캐릭터의 좌표만 옮겼다. 커튼의 곡선은
+<code>bezierVertex()</code>를 사용했다. 화면 배율에 따라
+<code>pixelDensity()</code>를 2~3으로 유지하고 화면 폭은 CSS로
+조정했다.</p>
+<h2 id="참고와-제작-도구">참고와 제작 도구</h2>
+<p>데이터를 정리하고 코드와 화면을 다듬을 때 ChatGPT를 사용했다.
+수업에서 다루지 않은 배열 메서드, 화살표 함수, 곡선, 해상도 설정도
+질문해서 구현했다.</p>
+<ul>
+<li><a
+href="https://www.gokams.or.kr/DATA/GO/2025%EB%85%84%20%EA%B3%B5%EC%97%B0%EC%8B%9C%EC%9E%A5%20%ED%8B%B0%EC%BC%93%ED%8C%90%EB%A7%A4%20%ED%98%84%ED%99%A9%20%EB%B6%84%EC%84%9D%20%EB%B3%B4%EA%B3%A0%EC%84%9C%280%29.pdf">예술경영지원센터
+KOPIS 공연시장 분석 보고서 PDF</a>, 표 23</li>
+<li><a href="https://archive.p5js.org/reference/#/p5/loadJSON">p5.js
+<code>loadJSON()</code> 레퍼런스</a></li>
+<li><a href="https://p5js.org/reference/p5/map/">p5.js
+<code>map()</code> 레퍼런스</a></li>
+<li>수업 자료 Class 7, 58–59쪽</li>
+</ul>
+    </article>
+  </main>
+  <footer class="site-footer shell">박서영 · 정보문화기술입문</footer>
+</body>
+</html>

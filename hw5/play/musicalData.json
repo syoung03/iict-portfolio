@@ -1,0 +1,218 @@
+{
+  "metadata": {
+    "title": "뮤지컬의 계절",
+    "sourceTitle": "2025년 공연시장 티켓판매 현황 분석 보고서",
+    "sourceOrganization": "예술경영지원센터 / 공연예술통합전산망(KOPIS)",
+    "sourceTable": "표-23",
+    "sourceUrl": "https://www.gokams.or.kr/DATA/GO/2025%EB%85%84%20%EA%B3%B5%EC%97%B0%EC%8B%9C%EC%9E%A5%20%ED%8B%B0%EC%BC%93%ED%8C%90%EB%A7%A4%20%ED%98%84%ED%99%A9%20%EB%B6%84%EC%84%9D%20%EB%B3%B4%EA%B3%A0%EC%84%9C%280%29.pdf",
+    "sourceExtractedAt": "2026-02-02",
+    "retrievedAt": "2026-11-05",
+    "periodBasis": "공연일이 속한 월 기준. 티켓을 구매한 월 기준이 아님.",
+    "units": {
+      "tickets": "매",
+      "salesThousandWon": "천 원",
+      "productions": "건",
+      "performances": "회"
+    },
+    "notes": [
+      "예매수는 티켓 매수이며 고유 관람객 수가 아니다.",
+      "2024년 자료도 같은 2025년 보고서에 수록된 수치를 사용했다.",
+      "화면의 판매액은 원자료(천 원)를 100000으로 나누어 억 원으로 표시했다.",
+      "원자료 월별 판매액은 천 원 단위여서 원 단위 연간 합계와 반올림 차이가 있을 수 있다."
+    ]
+  },
+  "records": [
+    {
+      "year": 2024,
+      "month": 1,
+      "productions": 264,
+      "performances": 3650,
+      "tickets": 731327,
+      "salesThousandWon": 46119375
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "productions": 224,
+      "performances": 3020,
+      "tickets": 672944,
+      "salesThousandWon": 43781434
+    },
+    {
+      "year": 2024,
+      "month": 3,
+      "productions": 332,
+      "performances": 2968,
+      "tickets": 591789,
+      "salesThousandWon": 35156134
+    },
+    {
+      "year": 2024,
+      "month": 4,
+      "productions": 304,
+      "performances": 2829,
+      "tickets": 544483,
+      "salesThousandWon": 32420959
+    },
+    {
+      "year": 2024,
+      "month": 5,
+      "productions": 384,
+      "performances": 3568,
+      "tickets": 659105,
+      "salesThousandWon": 32231435
+    },
+    {
+      "year": 2024,
+      "month": 6,
+      "productions": 362,
+      "performances": 3316,
+      "tickets": 635139,
+      "salesThousandWon": 36610074
+    },
+    {
+      "year": 2024,
+      "month": 7,
+      "productions": 295,
+      "performances": 3318,
+      "tickets": 698883,
+      "salesThousandWon": 40478668
+    },
+    {
+      "year": 2024,
+      "month": 8,
+      "productions": 326,
+      "performances": 4077,
+      "tickets": 789101,
+      "salesThousandWon": 44931193
+    },
+    {
+      "year": 2024,
+      "month": 9,
+      "productions": 275,
+      "performances": 2646,
+      "tickets": 533031,
+      "salesThousandWon": 35346843
+    },
+    {
+      "year": 2024,
+      "month": 10,
+      "productions": 314,
+      "performances": 3214,
+      "tickets": 542311,
+      "salesThousandWon": 30232859
+    },
+    {
+      "year": 2024,
+      "month": 11,
+      "productions": 387,
+      "performances": 3278,
+      "tickets": 578638,
+      "salesThousandWon": 31418922
+    },
+    {
+      "year": 2024,
+      "month": 12,
+      "productions": 452,
+      "performances": 4310,
+      "tickets": 863202,
+      "salesThousandWon": 56501774
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "productions": 289,
+      "performances": 3997,
+      "tickets": 739153,
+      "salesThousandWon": 51524216
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "productions": 292,
+      "performances": 3503,
+      "tickets": 695414,
+      "salesThousandWon": 44745574
+    },
+    {
+      "year": 2025,
+      "month": 3,
+      "productions": 345,
+      "performances": 3250,
+      "tickets": 631647,
+      "salesThousandWon": 37765072
+    },
+    {
+      "year": 2025,
+      "month": 4,
+      "productions": 334,
+      "performances": 3247,
+      "tickets": 573063,
+      "salesThousandWon": 30620230
+    },
+    {
+      "year": 2025,
+      "month": 5,
+      "productions": 433,
+      "performances": 4214,
+      "tickets": 724157,
+      "salesThousandWon": 35697351
+    },
+    {
+      "year": 2025,
+      "month": 6,
+      "productions": 406,
+      "performances": 3719,
+      "tickets": 646203,
+      "salesThousandWon": 37392686
+    },
+    {
+      "year": 2025,
+      "month": 7,
+      "productions": 378,
+      "performances": 4005,
+      "tickets": 806082,
+      "salesThousandWon": 47849838
+    },
+    {
+      "year": 2025,
+      "month": 8,
+      "productions": 408,
+      "performances": 4875,
+      "tickets": 921066,
+      "salesThousandWon": 54159851
+    },
+    {
+      "year": 2025,
+      "month": 9,
+      "productions": 377,
+      "performances": 3363,
+      "tickets": 611684,
+      "salesThousandWon": 36806443
+    },
+    {
+      "year": 2025,
+      "month": 10,
+      "productions": 328,
+      "performances": 3483,
+      "tickets": 591201,
+      "salesThousandWon": 31700045
+    },
+    {
+      "year": 2025,
+      "month": 11,
+      "productions": 446,
+      "performances": 3710,
+      "tickets": 683238,
+      "salesThousandWon": 37273007
+    },
+    {
+      "year": 2025,
+      "month": 12,
+      "productions": 509,
+      "performances": 4706,
+      "tickets": 916836,
+      "salesThousandWon": 53324149
+    }
+  ]
+}

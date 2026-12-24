@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>랜덤 토핑 피자 만들기 게임 · 과제 2</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+  <header class="masthead shell"><a href="../">← 포트폴리오</a><span>정보문화기술입문 · 2026년 2학기</span></header>
+  <main class="shell detail">
+    <div class="detail-header">
+      <p class="eyebrow">과제 2 · Random</p>
+      <h1>랜덤 토핑 피자 만들기 게임</h1>
+      <p class="summary">클릭할 때마다 종류, 위치, 크기가 달라지는 토핑을 피자 위에 얹는다.</p>
+      <div class="actions"><a class="button primary" href="play/">작품 실행</a><a class="button" href="report.md">Markdown 원문</a></div>
+    </div>
+    <article class="report" aria-label="과제 보고서">
+<h2 id="작품-구성">작품 구성</h2>
+<ol type="1">
+<li>접시, 빵, 토마토소스, 치즈 순서로 원을 겹쳐 그렸다.</li>
+<li>마우스를 클릭하면 페퍼로니, 올리브, 바질, 버섯 중 하나가 무작위
+위치에 나타난다. 토핑마다 모양이 다르고 클릭할 때마다 크기가 바뀐다.
+페퍼로니와 바질의 색도 랜덤 범위 안에서 조금씩 달라진다.</li>
+<li>키보드의 아무 키를 누르면 배경과 빈 피자판을 다시 그려
+초기화한다.</li>
+</ol>
+<figure>
+<img src="images/result.png"
+alt="여러 번 클릭해 토핑을 올린 완성 화면" />
+<figcaption aria-hidden="true">여러 번 클릭해 토핑을 올린 완성
+화면</figcaption>
+</figure>
+<h2 id="랜덤-요소와-조건문">랜덤 요소와 조건문</h2>
+<p><code>topping</code>은 <code>int(random(1, 5))</code>로 1~4를
+선택한다. <code>toppingX</code>와 <code>toppingY</code>는 새 토핑의
+위치, <code>toppingSize</code>는 크기다. 네 개의 <code>if</code>문에서
+선택된 종류에 해당하는 도형만 그린다.</p>
+<p>토핑의 기본 크기는 12~18이다. 폭과 높이에 서로 다른 값을 더하거나
+빼면 크기가 바뀌어도 토핑마다 고유한 모양이 유지된다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>토핑</th>
+<th>폭</th>
+<th>높이</th>
+<th>형태</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>페퍼로니</td>
+<td><code>toppingSize + 7</code></td>
+<td><code>toppingSize + 7</code></td>
+<td>원</td>
+</tr>
+<tr class="even">
+<td>올리브</td>
+<td><code>toppingSize</code></td>
+<td><code>toppingSize - 2</code></td>
+<td>가로가 조금 긴 타원</td>
+</tr>
+<tr class="odd">
+<td>바질 잎</td>
+<td><code>toppingSize - 3</code></td>
+<td><code>toppingSize + 5</code></td>
+<td>세로가 긴 타원</td>
+</tr>
+<tr class="even">
+<td>버섯 갓</td>
+<td><code>toppingSize + 7</code></td>
+<td><code>toppingSize</code></td>
+<td>가로가 긴 타원</td>
+</tr>
+</tbody>
+</table>
+<h2 id="입력-이벤트">입력 이벤트</h2>
+<p><code>mousePressed()</code> 안에 랜덤 선택과 토핑 그리기를 넣어 한 번
+클릭할 때마다 한 가지 토핑이 추가되게 했다. <code>keyPressed()</code>가
+호출되면 배경과 접시를 다시 그리므로 토핑이 지워진다.</p>
+<p>도형 크기 값을 조정하는 과정에서 ChatGPT의 도움을 받았다.</p>
+    </article>
+  </main>
+  <footer class="site-footer shell">박서영 · 정보문화기술입문</footer>
+</body>
+</html>
