@@ -5,5 +5,5 @@ header { width: min(calc(100% - 1.5rem), 1050px); margin: auto; padding-block: .
 header a { color: #843c30; }
 header p { margin: .3rem 0 0; font-size: .9rem; }
 main { width: min(calc(100% - 1.5rem), 1050px); margin: 0 auto 1rem; }
-canvas { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+canvas { display: block; max-width: 100%; height: auto !important; margin-inline: auto; }
 a:focus-visible { outline: 3px solid #843c30; outline-offset: 3px; }
