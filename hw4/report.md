@@ -20,7 +20,7 @@
 
 ## 참고와 제작 도구
 
-아이디어 정리, 보고서 슬라이드 구성, 게임 화면 예시 제작에 ChatGPT를 사용했다.
+아이디어 정리와 콘셉트 화면 제작에 ChatGPT를 사용했다. 화면 예시는 창작 일러스트로 구성했다.
 
 - 수업 자료 Class 6, 23–25쪽
 - [세종문화회관 공연 관람 안내](https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?menuNo=200320&performIdx=35897)

@@ -13,53 +13,60 @@
       <p class="eyebrow">과제 3 · Button</p>
       <h1>번아웃 토스트</h1>
       <p class="summary">토스터 버튼을 두 번 누르면 식빵이 들어갔다가 번아웃 상태로 나온다.</p>
-      <div class="actions"><a class="button" href="report.md">Markdown 원문</a></div>
+      <div class="actions"><a class="button primary" href="play/">작품 실행</a><a class="button" href="report.md">Markdown 원문</a></div>
     </div>
     <article class="report" aria-label="과제 보고서">
-<h2 id="작품-구성">작품 구성</h2>
-<p>토스터의 버튼을 누르는 순서에 따라 식빵의 위치와 모습이 바뀌는
-작품이다. 버튼에 마우스를 올렸을 때 모습이 달라지고, 클릭할 때마다 다음
-장면으로 넘어간다.</p>
-<figure>
-<img src="../thumbnails/hw3.png"
-alt="과제 설명을 바탕으로 정리한 세 단계 동작" />
-<figcaption aria-hidden="true">과제 설명을 바탕으로 정리한 세 단계
-동작</figcaption>
-</figure>
-<h2 id="버튼과-상태-변화">버튼과 상태 변화</h2>
+<h2 id="기획-의도와-조작">기획 의도와 조작</h2>
+<p>마우스를 올리면 의욕적으로 손을 들던 식빵이 토스터에 들어갔다 나온 뒤
+지친 모습으로 변한다. 빵이 타는 모습과 사람의 번아웃을 연결했다. 식빵과
+토스터를 포함한 영역을 버튼으로 잡고, 사각형과 원, 타원, 선을 조합해
+그렸다.</p>
 <table>
 <thead>
 <tr class="header">
-<th>상태</th>
-<th>화면과 조작</th>
+<th>기본 화면</th>
+<th>마우스를 올렸을 때</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>state = 0</code></td>
-<td>식빵이 대기한다. 첫 클릭에서 식빵이 토스터 안으로 들어간다.</td>
+<td><img src="images/normal.png" alt="토스터 위의 밝은 식빵" /></td>
+<td><img src="images/hover.png"
+alt="양손을 들고 볼이 진해진 식빵" /></td>
 </tr>
 <tr class="even">
-<td><code>state = 1</code></td>
-<td>식빵이 토스터 안에 있다. 다음 클릭에서 토스트가 나온다.</td>
+<td>첫 클릭</td>
+<td>두 번째 클릭</td>
 </tr>
 <tr class="odd">
-<td><code>state = 2</code></td>
-<td>번아웃 상태의 토스트가 나온다. 키보드 입력으로 처음 상태로
-돌아간다.</td>
+<td><img src="images/inside.png"
+alt="식빵이 토스터 안으로 들어가 주황색 등이 켜진 화면" /></td>
+<td><img src="images/burnout.png"
+alt="납작해진 식빵이 지친 얼굴로 나온 화면" /></td>
 </tr>
 </tbody>
 </table>
-<p><code>mouseX</code>와 <code>mouseY</code>가 버튼 영역 안에 있는지
-<code>&amp;&amp;</code>로 검사한다. 그 결과인
-<code>overButton</code>으로 마우스가 버튼 위에 있는지 구분한다.
-<code>mousePressed()</code>가 한 번 호출될 때마다 <code>state</code>가
-한 단계씩 바뀐다. 식빵과 얼굴의 세로 위치는 <code>breadY</code>,
-<code>faceY</code>로 다루고, <code>keyPressed()</code>로 초기화한다.</p>
-<blockquote>
-<p>당시 작성한 설명을 바탕으로 정리했다. 위 이미지는 버튼의 작동 순서를
-보여 주는 도식이다.</p>
-</blockquote>
+<p>첫 클릭에서는 식빵이 안으로 들어가며 표시등이 켜지고 손잡이가
+내려간다. 두 번째 클릭에서는 식빵이 짙은색의 납작한 모습으로 나온다.
+키보드의 아무 키를 누르면 처음 상태로 돌아간다.</p>
+<h2 id="주요-코드">주요 코드</h2>
+<h3 id="클릭-단계와-범위">클릭 단계와 범위</h3>
+<p><code>state</code>는 기본 상태 <code>0</code>, 토스터 안
+<code>1</code>, 번아웃 <code>2</code>를 기억한다.
+<code>mousePressed()</code>는 클릭한 좌표가 버튼 영역 안에 있을 때만
+상태를 한 단계 바꾼다. <code>draw()</code>에서는 <code>mouseX</code>와
+<code>mouseY</code>가 각각 버튼 범위 안에 있는지를
+<code>&amp;&amp;</code>로 연결해 <code>overButton</code>에 저장한다. 이
+값이 참이면 밝은 식빵의 손 모양과 볼 색이 바뀐다.</p>
+<h3 id="식빵이-안으로-들어가고-눌려-나오는-표현">식빵이 안으로 들어가고
+눌려 나오는 표현</h3>
+<p><code>state != 1</code>일 때만 식빵을 그리기 때문에 첫 클릭 뒤에는
+토스터 바깥에서 식빵이 보이지 않는다. 두 번째 클릭 뒤에는 빵의 위쪽 위치
+<code>breadY</code>를 아래로 옮기고, 몸통 높이를
+<code>234 - breadY</code>로 계산해 납작하게 보이도록 했다.
+<code>faceY</code>도 바꿔 얼굴이 빵의 새 위치를 따라 내려간다.
+<code>keyPressed()</code>가 호출되면 <code>state</code>가 다시 0이
+된다.</p>
     </article>
   </main>
   <footer class="site-footer shell">박서영 · 정보문화기술입문</footer>

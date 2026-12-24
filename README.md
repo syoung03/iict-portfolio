@@ -11,6 +11,8 @@
 | 3 | [번아웃 토스트](https://syoung03.github.io/iict-portfolio/hw3/) | [Markdown](hw3/report.md) |
 | 4 | [오늘도 무사히, 커튼콜!](https://syoung03.github.io/iict-portfolio/hw4/) | [Markdown](hw4/report.md) |
 | 5 | [월별 뮤지컬 티켓 예매수](https://syoung03.github.io/iict-portfolio/hw5/) | [Markdown](hw5/report.md) |
-| 6 | [오늘도 무사 관극](https://syoung03.github.io/iict-portfolio/hw6/) | [Markdown](hw6/report.md) |
+| 6 · 추가 작품 | [오늘도 무사 관극](https://syoung03.github.io/iict-portfolio/hw6/) | [Markdown](hw6/report.md) |
 
-Markdown 보고서는 각 과제 폴더의 `report.md`에 있습니다. 브라우저에서는 과제 페이지의 작품 실행 버튼으로 연결됩니다.
+## 팀 프로젝트
+
+[나는 오늘 상사를 묻었다](https://syoung03.github.io/iict-portfolio/team/)에서 박서영이 맡은 디자인과 제작 과정을 확인할 수 있습니다. [게임 플레이](https://kim-kei-som.github.io/I-buried-my-boss-today/) · [팀 GitHub](https://github.com/Kim-Kei-Som/I-buried-my-boss-today)

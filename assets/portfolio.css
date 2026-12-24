@@ -65,7 +65,7 @@ h1 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.3rem;
   margin: 0;
-  padding: 0 0 3.6rem;
+  padding: 0;
   list-style: none;
 }
 
@@ -91,6 +91,26 @@ h1 {
 .card-body { padding: 1.1rem 1.15rem 1.3rem; }
 .card-body h2 { margin: 0 0 .45rem; font-size: 1.18rem; line-height: 1.35; letter-spacing: -.035em; }
 .card-body p:last-child { margin: 0; font-size: .9rem; color: var(--muted); }
+
+.team-section { margin-block: clamp(2.4rem, 6vw, 4.5rem) 3.6rem; }
+.team-section > h2 { font-family: var(--display); font-size: clamp(1.55rem, 3.5vw, 2.2rem); margin-bottom: .85rem; letter-spacing: -.04em; }
+.team-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+  border-radius: .75rem;
+  overflow: hidden;
+  background: #242c47;
+  color: #fffbf5;
+  text-decoration: none;
+}
+.team-feature:hover { color: #fffbf5; }
+.team-feature:hover h3 { text-decoration: underline; text-underline-offset: .22em; }
+.team-feature img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 2; }
+.team-feature-body { align-self: center; padding: clamp(1.15rem, 4vw, 2.2rem); }
+.team-feature-body .eyebrow, .team-feature-body span { color: #ffdfa9; }
+.team-feature-body h3 { margin: 0 0 .6rem; font-size: clamp(1.3rem, 2.8vw, 1.85rem); line-height: 1.35; }
+.team-feature-body p:not(.eyebrow) { margin-bottom: .85rem; font-size: .91rem; color: #eee8df; }
+.team-feature-body span { font-size: .875rem; font-weight: 700; }
 
 .site-footer { border-top: 1px solid var(--edge); padding-block: 1.15rem 1.75rem; color: var(--muted); font-size: .875rem; }
 
@@ -142,6 +162,8 @@ h1 {
 .report table { display: block; max-width: 100%; overflow-x: auto; margin-block: 1.15rem; border-collapse: collapse; font-size: .9rem; }
 .report th, .report td { text-align: left; padding: .46rem .7rem; border: 1px solid var(--edge); }
 .report th { background: #f3ebde; }
+.report table:has(img) { display: table; table-layout: fixed; width: 100%; }
+.report table:has(img) img { border-radius: .28rem; }
 
 .report code { font-family: "SFMono-Regular", Consolas, monospace; font-size: .92em; background: #f3ebde; padding: .12em .28em; border-radius: .2em; }
 .report pre { overflow: auto; padding: 1rem; border-radius: .45rem; background: #f3ebde; line-height: 1.55; }
@@ -151,6 +173,10 @@ h1 {
 
 @media (max-width: 850px) {
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .team-feature { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 520px) {
